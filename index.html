@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sarah Joy Magada — Web Developer & Award-Winning IT Student</title>
+  <meta name="description" content="Portfolio of Sarah Joy Magada — Aspiring web developer and talented IT student at Northern Iloilo State University. Showcasing responsive web design, UI/UX projects, and competition achievements.">
+  <meta name="author" content="Sarah Joy Magada" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    /* Root and colors */
+    :root {
+      --main-text-color: #222221;
+      --primary: #ff7b00;
+      --accent-strong: #a97f1f;
+      --page-bg: #fafafa;
+      --muted: #9e9e9e;
+      --white: #ffffff;
+      --glass: rgba(255, 255, 255, 0.03);
+      --radius: 14px;
+      --max-width: 1100px;
+      --focus: 0 0 0 4px rgba(255, 123, 0, 0.12);
+      --h1-desktop-size: 85px;
+      --h1-tablet-size: 55px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--page-bg); color: var(--main-text-color); line-height: 1.5; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    /* Container and layout */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 48px 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+    .brand { display: flex; gap: 14px; align-items: center; text-decoration: none; color: inherit; }
+    .logo { width:56px; height:56px; border-radius: var(--radius); background: linear-gradient(135deg,var(--primary),var(--accent-strong)); display:flex; align-items:center; justify-content:center; font-weight:700; color: var(--white); font-size:16px; box-shadow: 0 6px 18px rgba(0,0,0,0.6);}
+    .brand h1{margin:0;font-size:18px;}
+    .brand p{margin:0;font-size:12px;color:var(--muted);}
+    nav{display:flex; gap:18px; align-items:center;}
+    a.nav-link{color:var(--muted); text-decoration:none; font-weight:600;}
+    a.nav-link:hover{color:var(--main-text-color);}
+
+    /* Mobile menu */
+    .mobile-menu-btn { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--main-text-color); }
+    .mobile-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--page-bg); padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); z-index: 1000; }
+    .mobile-menu.active { display: block; }
+    .mobile-nav { display: flex; flex-direction: column; gap: 15px; }
+    .mobile-nav a { padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+
+    /* Hero section */
+    .hero{display:grid;grid-template-columns:1fr 420px; gap:40px; align-items:center; padding:72px 0;}
+    .hero-left h2{font-size: var(--h1-desktop-size); margin:0 0 16px; line-height:1.02;}
+    .cta-row{display:flex; gap:14px; align-items:center;}
+    .btn{background:transparent; border:2px solid var(--main-text-color); padding:12px 18px; border-radius:10px; text-decoration:none; color:var(--main-text-color); font-weight:700; transition:0.2s; cursor: pointer;}
+    .btn-primary{background:linear-gradient(90deg,var(--primary),var(--accent-strong)); color:var(--white); border:0;}
+    .btn:hover{background:#e36a00;}
+    .btn-ghost{background:transparent;}
+
+    /* Profile card */
+    .profile-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:28px; border-radius:18px; box-shadow:0 6px 30px rgba(0,0,0,0.6);}
+    .profile-photo-square {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      background: #f8f8f8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+    .profile-photo-square img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .profile-name{font-weight:700;margin:0 0 6px;}
+    .profile-role{margin:0;color:var(--muted); font-size:14px;}
+
+    section{padding:48px 0;border-top:1px solid rgba(0,0,0,0.03);}
+    h3.section-title{font-size:20px;margin:0 0 18px;}
+
+    .about-grid{display:grid;grid-template-columns:1fr 360px; gap:28px;}
+    .skills{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+    .skill{padding:8px 10px;border-radius:10px;background:var(--glass); font-weight:600;color:var(--muted); font-size:13px;}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr); gap:18px;}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; cursor:pointer; transition: transform .34s ease, box-shadow .34s ease; position:relative;}
+    .project-thumb{
+      width: 100%;
+      height: 200px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      position: relative;
+      background: #f0f0f0;
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+    .project:hover .project-thumb img {
+      transform: scale(1.05);
+    }
+    .thumb-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 2rem;
+    }
+    .project h4{margin:0 0 6px;}
+    .project p{margin:0;color:var(--muted); font-size:14px;}
+
+    .flashing-card{position:relative; overflow:hidden; transition: transform .3s ease, box-shadow .3s ease;}
+    .flashing-card::before{content:''; position:absolute; top:-2px; left:-2px; right:-2px; bottom:-2px; border-radius:14px; background:linear-gradient(45deg,#ff7b00,#de59ff,#fee981,#ff7b00); background-size:400% 400%; z-index:-1; filter:blur(8px); opacity:0; transition:opacity .3s ease;}
+    .flashing-card.flash::before{opacity:1; animation: glowing 3s ease infinite;}
+    @keyframes glowing{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .flashing-card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(0,0,0,0.6);}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px; gap:28px;}
+    form{display:flex; flex-direction:column; gap:12px;}
+    input,textarea{background:transparent;border:1px solid rgba(0,0,0,0.07); padding:12px; border-radius:8px; color:var(--main-text-color);}
+    input:focus, textarea:focus{box-shadow: var(--focus); border-color:var(--primary);}
+    textarea{min-height:140px; resize:vertical;}
+    footer{padding:36px 0;text-align:center;color:var(--muted); font-size:14px;}
+
+    .muted{color:var(--muted);}
+    .accent{color:var(--primary); font-weight:700;}
+    .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease;}
+    .reveal.visible{opacity:1; transform:none;}
+    a:focus{outline:none; box-shadow:var(--focus);}
+
+    /* Social links */
+    .social-links { display: flex; gap: 15px; margin-top: 20px; }
+    .social-links a { 
+      color: var(--muted); 
+      font-size: 20px; 
+      transition: all 0.3s ease; 
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.03);
+    }
+    .social-links a:hover { 
+      color: var(--white); 
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .social-links a.facebook:hover { background: #1877F2; }
+    .social-links a.instagram:hover { background: #E4405F; }
+    .social-links a.tiktok:hover { background: #000000; }
+    .social-links a.telegram:hover { background: #0088cc; }
+
+    /* Modal for portfolio */
+    .modal{display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:9999;}
+    .modal-content{background:#fff; padding:24px; border-radius:12px; max-width:600px; width:90%; position:relative;}
+    .modal-image{
+      width: 100%;
+      height: 350px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      background: #f0f0f0;
+    }
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .modal-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9e9e9e;
+      font-size: 3rem;
+    }
+    .modal-close{position:absolute; top:12px; right:12px; font-size:24px; cursor:pointer; color:#333; background:none; border:none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.9);}
+    .modal-desc{color:#555; font-size:14px; line-height:1.5;}
+    
+    @media (max-width:1000px){
+      .projects-grid{grid-template-columns:repeat(2,1fr);}
+      .about-grid{grid-template-columns:1fr;}
+      .contact-grid{grid-template-columns:1fr;}
+    }
+    
+    @media (max-width:680px){
+      .hero{grid-template-columns:1fr;gap:20px;}
+      .hero-left h2{font-size:var(--h1-tablet-size);}
+      .projects-grid{grid-template-columns:1fr;}
+      .project-thumb {
+        height: 180px;
+      }
+      
+      /* Mobile navigation */
+      .desktop-nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      header { position: relative; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <a class="brand" href="#home">
+      <div class="logo">S</div>
+      <div>
+        <h1>Sarah Joy Magada</h1>
+        <p class="muted">College Of Information and Computing Studies</p>
+        <p class="muted">Bachelor Of Science in Information Technology</p>
+      </div>
+    </a>
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <a class="nav-link" href="#home">Home</a>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#portfolio">Portfolio</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+    
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <nav class="mobile-nav">
+        <a class="nav-link" href="#home" onclick="closeMobileMenu()">Home</a>
+        <a class="nav-link" href="#about" onclick="closeMobileMenu()">About</a>
+        <a class="nav-link" href="#portfolio" onclick="closeMobileMenu()">Portfolio</a>
+        <a class="nav-link" href="#contact" onclick="closeMobileMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-left">
+        <h2 class="reveal">Aspiring Web Developer and Award-Winning Talented IT Student</h2>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="#portfolio">Get to Know Me</a>
+          <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <aside class="profile-card reveal">
+        <div class="profile-photo-square">
+          <!-- Using a placeholder image that will definitely work -->
+          <img src="bg.jpg" alt="Sarah Joy Magada - Web Developer">
+        </div>
+        <h3 class="profile-name">Sarah Joy Magada</h3>
+        <p class="profile-role">Web Developer, Singer, Beauty Queen</p>
+        <p class="muted" style="margin-top:12px">Passionate about bringing ideas to life in both digital and artistic spaces. Currently pursuing my Bachelor's degree in Information Technology while actively participating in singing competitions and pageants.</p>
+        
+        <!-- Social Media Links -->
+        <div class="social-links">
+          <a href="https://facebook.com/chichi.004/" class="facebook" aria-label="Facebook" target="_blank" rel="noopener">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://instagram.com/pretty.mochie" class="instagram" aria-label="Instagram" target="_blank" rel="noopener">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="https://tiktok.com/@sarahmagada01" class="tiktok" aria-label="TikTok" target="_blank" rel="noopener">
+            <i class="fab fa-tiktok"></i>
+          </a>
+          <a href="https://t.me/saruuhhh" class="telegram" aria-label="Telegram" target="_blank" rel="noopener">
+            <i class="fab fa-telegram-plane"></i>
+          </a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="about-grid">
+        <div>
+          <h3 class="section-title reveal">About</h3>
+          <p class="reveal">Hi! I'm <b>Sarah Joy Magada</b>, a graduating <b>Bachelor of Science in Information Technology</b> student at Northern Iloilo State University. I'm passionate about creating beautiful, functional websites and applications that solve real-world problems.</p>
+          
+          <p class="reveal">Beyond my technical skills, I'm an accomplished singer and beauty pageant contestant, having won several competitions including NISU Singing Idol Season 19 and CICS Singing Idol 2025. These experiences have taught me discipline, confidence, and the importance of presentation - skills that I bring to my web development projects.</p>
+          
+          <p class="reveal">I believe in creating digital experiences that are not only visually appealing but also accessible and user-friendly. My goal is to continue growing as a developer while maintaining my artistic pursuits.</p>
+          
+          <div class="skills reveal">
+            <div class="skill">Responsive Design</div>
+            <div class="skill">SEO Optimization</div>
+            <div class="skill">Javascript</div>
+            <div class="skill">UI/UX Design</div>
+            <div class="skill">HTML & CSS</div>
+          </div>
+        </div>
+        <aside class="profile-card reveal">
+          <h4 style="margin-top:0">Quick Facts</h4>
+          <p class="muted"><strong>Location:</strong> Estancia, Iloilo, Philippines</p>
+          <p class="muted"><strong>Education:</strong> BS Information Technology</p>
+          <p class="muted"><strong>Institution:</strong> Northern Iloilo State University</p>
+          <p class="muted"><strong>Status:</strong> Graduating Student</p>
+          
+          <h4 style="margin-top: 20px;">Awards & Achievements</h4>
+          <ul class="muted" style="padding-left: 20px;">
+            <li>NISU Singing Idol Season 19 Champion</li>
+            <li>CICS Singing Idol 2025 Champion</li>
+            <li>Miss CICS 2023</li>
+            <li>Mutya ng NISU Photogenic 2023</li>
+            <li>Summer Queen 2023</li>
+             <li>Deans Lister A.Y 2023-2024</li>
+            <li>Deans Lister A.Y 2024-2025</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Portfolio / Achievements Section -->
+    <section id="portfolio">
+      <h3 class="section-title reveal">Portfolio</h3>
+      <div class="projects-grid">
+        <div class="project flashing-card" data-image="eco.jpg" data-desc="We successfully defended this study on November 13, 2025! It was a culmination of hard work and dedication, and I’m so proud of what we achieved. Presenting our findings and showcasing the Eco-Warrior App felt incredibly rewarding. We received valuable feedback and support from our panel, which confirmed the importance of promoting sustainable living through technology. This experience has motivated us even more to bring our vision to life and make a positive impact on the environment!">
+          <div class="project-thumb">
+            <img src="eco.jpg" alt="Eco-Warrior Thesis Project">
+          </div>
+          <h4>Eco-Warrior</h4>
+          <p>Thesis 2025</p>
+        </div>
+
+        <div class="project flashing-card" data-image="trophy.png" data-desc="As the representative of CICS in the Singing Idol category for NISU’s 69th Founding Anniversary, I was honored to clinch the title at the NISU. I performed a fearless and electrifying rendition of Nosi Balasi by Janine Berdin. Using my powerful voice, commanding presence, and fiery energy, I aimed to captivate the audience and prove my exceptional talent and stage ownership. This victory stands as a highlight of my performance journey.">
+          <div class="project-thumb">
+            <img src="trophy.png" alt="NISU Singing Idol">
+          </div>
+          <h4>NISU Singing Idol</h4>
+          <p>Season 19 Champion</p>
+        </div>
+
+        <div class="project flashing-card" data-image="idol.jfif" data-desc="I'm excited to share that I am Champion of CICS Singing Idol 2025! Competing against such talented peers from the College of Information and Computing Studies was both an honor and a challenge. Each performance showcased incredible voices and artistry, making the competition fierce. I poured my heart into every note, and to come out on top was an unforgettable moment for me. This experience not only helped me grow as a performer but also allowed me to connect with my fellow students who share the same passion for music. I can’t wait to see what opportunities this achievement will bring!">
+          <div class="project-thumb">
+            <img src="idol.jfif" alt="CICS Singing Idol">
+          </div>
+          <h4>CICS Singing Idol</h4>
+          <p>2025 Champion</p>
+        </div>
+
+        <div class="project flashing-card" data-image="cics.jpg" data-desc="I participated in and won Miss CICS 2023, representing my section, BSIT 1-A! Initially, I was pushed to join the competition because it was mandatory, and honestly, stepping on stage was never really my dream. I had my doubts and wasn't sure what to expect. However, as I went through the process, I discovered newfound confidence and a sense of accomplishment. To my surprise, I ended up being crowned, which was an incredible feeling! This experience taught me that sometimes stepping out of your comfort zone can lead to unexpected and wonderful outcomes. I’m proud of what I achieved and grateful for the support of my friends and classmates along the way!">
+          <div class="project-thumb">
+            <img src="cics.jpg" alt="Miss CICS">
+          </div>
+          <h4>Miss CICS</h4>
+          <p>2023</p>
+        </div>
+
+        <div class="project flashing-card" data-image="sarah.jpg" data-desc="Mutya ng Nisu 2023 - Photogenic award. Recognized for poise and camera presence during the pageant,Even though I only received one award, I’m still really proud of myself because I know I gave it my all. The journey through the pageant was filled with challenges and growth, and every moment taught me something valuable. Winning the Photogenic Award at Mutya ng Nisu 2023 was an accomplishment I cherish, but more than that, I’m proud of the effort, dedication, and passion I put into the competition. It’s not just about the awards it’s about the experience and the personal growth that comes with it. Knowing I did my best is what truly matters to me!">
+          <div class="project-thumb">
+            <img src="sarah.jpg" alt="Mutya ng Nisu">
+          </div>
+          <h4>Mutya ng Nisu</h4>
+          <p>Mutya Photogenic 2023</p>
+        </div>
+
+        <div class="project flashing-card" data-image="summer.jpg" data-desc="During this pageant, I truly came back stronger. My first experience in a pageant didn't go as I had hoped, and I faced some setbacks that taught me valuable lessons. That initial setback fueled my determination to do my best this time around. I worked hard, focused on my growth, and committed myself to improving in every aspect. Winning the title of Summer Queen 2023 has made all the effort worth it! It’s a reminder that perseverance really does pay off, and I’m proud of how far I’ve come. This journey has taught me to embrace challenges and come back even stronger!">
+          <div class="project-thumb">
+            <img src="summer.jpg" alt="Summer Queen">
+          </div>
+          <h4>Summer Queen</h4>
+          <p>2023</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h3 class="section-title reveal">Contact</h3>
+      <div class="contact-grid">
+        <div>
+          <form id="contactForm" class="reveal" onsubmit="return handleForm(event)">
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+            <input type="email" id="email" name="email" placeholder="Email address" required />
+            <input type="text" id="subject" name="subject" placeholder="Subject" />
+            <textarea id="message" name="message" placeholder="Message" required></textarea>
+            <div style="display:flex;gap:10px;align-items:center">
+              <button class="btn btn-primary" type="submit">Send message</button>
+              <button class="btn btn-ghost" type="reset">Reset</button>
+            </div>
+          </form>
+        </div>
+        <aside class="profile-card reveal">
+          <h4 style="margin-top:0">Get In Touch</h4>
+          <p class="muted">I'm always open to discussing new opportunities, creative projects, or potential collaborations.</p>
+          
+          <div style="margin-top: 20px;">
+            <p class="muted"><strong><i class="fas fa-envelope"></i> Email:</strong><br>sarahjoymagada17@gmail.com</p>
+            <p class="muted"><strong><i class="fas fa-map-marker-alt"></i> Location:</strong><br>Estancia, Iloilo, Philippines</p>
+            <p class="muted"><strong><i class="fas fa-phone"></i> Phone:</strong><br>+63 912 345 6789</p>
+          </div>
+          
+          <!-- Social Media Links in Contact Section -->
+          <div class="social-links" style="margin-top: 30px;">
+            <a href="https://facebook.com/chichi.004/" class="facebook" aria-label="Facebook" target="_blank" rel="noopener">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com/pretty.mochie" class="instagram" aria-label="Instagram" target="_blank" rel="noopener">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://tiktok.com/@sarahmagada01" class="tiktok" aria-label="TikTok" target="_blank" rel="noopener">
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://t.me/saruuhhh" class="telegram" aria-label="Telegram" target="_blank" rel="noopener">
+              <i class="fab fa-telegram-plane"></i>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="muted">© <span id="year"></span> Sarah Joy Magada — BSIT 4-A.</div>
+  </footer>
+</div>
+
+<!-- Fixed Modal -->
+<div id="portfolioModal" class="modal">
+  <div class="modal-content">
+    <button class="modal-close">&times;</button>
+    <div class="modal-image">
+      <img src="" alt="Project Image" id="modalImg">
+    </div>
+    <p class="modal-desc" id="modalDesc"></p>
+  </div>
+</div>
+
+<script>
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu functionality
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  
+  function toggleMobileMenu() {
+    mobileMenu.classList.toggle('active');
+  }
+  
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('active');
+  }
+  
+  mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+  // Reveal animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Flashing cards
+  const cards = document.querySelectorAll('.flashing-card');
+  const glowObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting){
+        setTimeout(() => entry.target.classList.add('flash'), index*300);
+        glowObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.2});
+  cards.forEach(card => glowObserver.observe(card));
+
+  // Portfolio modal
+  const modal = document.getElementById('portfolioModal');
+  const modalImg = document.getElementById('modalImg');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalClose = document.querySelector('.modal-close');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      modal.style.display = 'flex';
+      
+      // Get the image URL and description
+      const imageUrl = card.dataset.image;
+      const description = card.dataset.desc;
+      
+      // Set modal content
+      modalImg.src = imageUrl;
+      modalDesc.textContent = description;
+    });
+  });
+
+  modalClose.addEventListener('click', () => modal.style.display = 'none');
+  window.addEventListener('click', e => { 
+    if(e.target === modal) modal.style.display='none'; 
+  });
+
+  // Contact form
+  function handleForm(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim() || 'New message from website';
+    const message = document.getElementById('message').value.trim();
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:sarahjoymagada17@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+    return false;
+  }
+</script>
+</body>
+</html>
